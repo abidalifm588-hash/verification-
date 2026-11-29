@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+html, body, #root { min-height: 100%; }
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage { perspective: 600px; }
+
+@keyframes turn-right {
+  0%, 15% { transform: translateX(0) rotateY(0deg); }
+  50%, 75% { transform: translateX(26px) rotateY(48deg); }
+  100% { transform: translateX(0) rotateY(0deg); }
+}
+@keyframes turn-left {
+  0%, 15% { transform: translateX(0) rotateY(0deg); }
+  50%, 75% { transform: translateX(-26px) rotateY(-48deg); }
+  100% { transform: translateX(0) rotateY(0deg); }
+}
+@keyframes look-up {
+  0%, 15% { transform: translateY(0) rotateX(0deg); }
+  50%, 75% { transform: translateY(-14px) rotateX(35deg); }
+  100% { transform: translateY(0) rotateX(0deg); }
+}
+@keyframes look-down {
+  0%, 15% { transform: translateY(0) rotateX(0deg); }
+  50%, 75% { transform: translateY(14px) rotateX(-35deg); }
+  100% { transform: translateY(0) rotateX(0deg); }
+}
+@keyframes smile {
+  0%, 20% { d: path("M 38 70 Q 60 72 82 70"); }
+  50%, 80% { d: path("M 34 66 Q 60 98 86 66"); }
+  100% { d: path("M 38 70 Q 60 72 82 70"); }
+}
+@keyframes float-doc {
+  0%, 100% { transform: translateY(6px) scale(.97); }
+  50% { transform: translateY(-6px) scale(1.02); }
+}
+@keyframes scan-line {
+  0% { top: 8%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 88%; opacity: 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(.96); opacity: .5; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@keyframes pop-in {
+  0% { transform: scale(.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes fade-up {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.anim-turn-right { animation: turn-right 4s ease-in-out infinite; }
+.anim-turn-left { animation: turn-left 4s ease-in-out infinite; }
+.anim-look-up { animation: look-up 4s ease-in-out infinite; }
+.anim-look-down { animation: look-down 4s ease-in-out infinite; }
+.anim-smile { animation: smile 2.4s ease-in-out infinite; }
+.anim-doc { animation: float-doc 3s ease-in-out infinite; }
+.anim-scan { animation: scan-line 2.6s ease-in-out infinite; }
+.anim-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.anim-pop { animation: pop-in .6s cubic-bezier(.2,.8,.3,1) both; }
+.anim-fade-up { animation: fade-up .5s ease-out both; }
